@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">    
+    <title>Bệnh viện Phương Đông</title>
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <!-- Thanh nav  -->
+   <nav class="bg-white shadow-sm px-4 lg:px-8 py-4 sticky top-0 z-50 flex justify-between items-center relative">
+    
+    <div class="flex items-center flex-shrink-0">
+        <img src="logo.webp" class="h-10 md:h-12 object-contain hover:scale-105 transition cursor-pointer" alt="Logo">
+    </div>
+
+    <div class="hidden lg:flex items-center gap-8 xl:gap-12 text-gray-700 font-roboto">
+        <a href="#" class="hover:text-blue-600 transition">Ưu đãi</a>
+        <a href="#" class="hover:text-blue-600 transition">Dịch vụ</a>
+        <a href="#" class="hover:text-blue-600 transition">Giới thiệu</a>
+        <a href="#" class="hover:text-blue-600 transition">Đội ngũ bác sĩ</a>
+        <a href="#" class="hover:text-blue-600 transition">Bảng giá</a>
+        <a href="#" class="hover:text-blue-600 transition">Thư viện</a>
+        <a href="#" class="hover:text-blue-600 transition">Liên hệ</a>
+    </div>
+
+    <div class="flex items-center gap-3 md:gap-4">
+        
+    <button class="hidden sm:flex items-center gap-2.5 bg-gradient-to-b from-[#FFA751] to-[#EA7015] hover:from-[#F17321] hover:to-[#D96010] text-white px-6 py-2.5 rounded-full shadow-[0_4px_15px_rgba(234,112,21,0.4)] transition-all active:scale-95 whitespace-nowrap">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            <path d="M14.05 2a9 9 0 0 1 8 7.94"></path>
+            <path d="M14.05 6A5 5 0 0 1 18 10"></path>
+        </svg>
+
+        <span class="font-bold text-[16px] tracking-wide">Hotline: 1900 1806</span>
+    </button>
+
+    <button class="sm:hidden flex items-center justify-center bg-gradient-to-b from-[#FFA751] to-[#EA7015] text-white w-10 h-10 rounded-full shadow-[0_4px_15px_rgba(234,112,21,0.4)] transition-all active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+    </button>
+
+    <button id="mobile-menu-btn" class="block lg:hidden text-gray-700 hover:text-emerald-500 focus:outline-none ml-1">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+</div>
+
+    <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 flex-col lg:hidden z-40">
+        <div class="flex flex-col text-gray-700 font-semibold">
+            <a href="#" class="block px-6 py-4 border-b border-gray-50 hover:text-blue-600 hover:bg-gray-50">Ưu đãi</a>
+            <a href="#" class="block px-6 py-4 border-b border-gray-50 hover:text-blue-600 hover:bg-gray-50">Dịch vụ</a>
+            <a href="#" class="block px-6 py-4 border-b border-gray-50 hover:text-blue-600 hover:bg-gray-50">Giới thiệu</a>
+            <a href="#" class="block px-6 py-4 border-b border-gray-50 hover:text-blue-600 hover:bg-gray-50">Đội ngũ bác sĩ</a>
+            <a href="#" class="block px-6 py-4 border-b border-gray-50 hover:text-blue-600 hover:bg-gray-50">Bảng giá</a>
+            <a href="#" class="block px-6 py-4 border-b border-gray-50 hover:text-blue-600 hover:bg-gray-50">Thư viện</a>
+            <a href="#" class="block px-6 py-4 hover:bg-gray-50 border-b border-gray-50 ">Liên hệ</a>
+        </div>
+    </div>
+</nav>
+    <!-- tấm banner -->
+   <div class="w-full">
+    <img src="Banner.png" class="w-full h-[250px] sm:h-[350px] md:h-auto object-cover object-center" alt="Banner">
+</div>
+    <!-- Slide 3 -->
+ <div class="max-w-[90rem] mx-auto flex flex-col lg:flex-row items-center lg:items-start py-10 lg:py-20 px-4 lg:px-8 gap-8 lg:gap-12 bg-white overflow-hidden">
+    
+    <div class="w-full lg:w-1/3 text-center lg:text-left lg:pt-8 flex flex-col items-center lg:items-start">
+        <h2 class="font-bold text-3xl lg:text-[2.5rem] mb-3 text-gray-800 leading-tight">Chương trình ưu đãi:</h2>
+        <p class="text-gray-500 text-sm lg:text-base mb-6 max-w-[20rem] lg:max-w-[25rem]">
+            Trải nghiệm dịch vụ y tế chất lượng cao với nhiều ưu đãi hấp dẫn dành riêng cho mẹ và bé.
+        </p>
+        
+        <div class="flex justify-center gap-4">
+            <button id="prevBtn" class="w-12 h-12 rounded-full flex items-center justify-center bg-orange-500 text-white shadow-md hover:bg-orange-600 active:scale-95 transition-all">
+                <span class="text-[1.375rem] font-bold">❮</span>
+            </button>
+            <button id="nextBtn" class="w-12 h-12 rounded-full flex items-center justify-center bg-orange-500 text-white shadow-md hover:bg-orange-600 active:scale-95 transition-all">
+                <span class="text-[1.375rem] font-bold">❯</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="slider" class="w-full lg:w-2/3 flex items-start overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 lg:gap-6 py-4 px-2 -mx-2 lg:mx-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        
+        <div class="group card min-w-[85vw] sm:min-w-[340px] h-fit snap-center flex-shrink-0 bg-white hover:bg-gradient-to-b hover:from-[#4ade80] hover:to-[#0ea5e9] rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden flex flex-col transition-all duration-500 cursor-pointer">
+    <img src="Thainhi.png" class="w-full aspect-video object-cover" alt="Thai nhi">
+    <div class="p-6 flex flex-col items-center text-center transition-colors duration-500">
+        <h3 class="text-[1.375rem] text-[#2dd4bf] group-hover:text-white mb-2 transition-colors">
+            Ưu đãi 50%
+        </h3>
+        <p class="font-bold text-gray-800 text-[1.125rem] group-hover:text-white mb-3 transition-colors">
+            Gói khám thai tổng quát
+        </p>
+        <p class="w-[296px] h-[48px] font-['Roboto'] font-normal text-[16px] leading-[24px] tracking-[0.5px] text-center text-gray-500 group-hover:text-white/90 mb-6 transition-colors mx-auto line-clamp-2">
+            Lorem ipsum dolor sit amet tarancebe consectetur adipiscing elit turpis.
+        </p>
+        <button class="w-full py-2.5 text-[0.95rem] border border-orange-400 text-orange-500 rounded-full font-bold transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-orange-400 group-hover:to-orange-500 group-hover:text-white group-hover:border-transparent shadow-sm">
+            Đăng ký nhận ưu đãi
+        </button>
+    </div>
+    </div>
+
+        <div class="group card min-w-[85vw] sm:min-w-[340px] h-fit snap-center flex-shrink-0 bg-white hover:bg-gradient-to-b hover:from-[#4ade80] hover:to-[#0ea5e9] rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden flex flex-col transition-all duration-500 cursor-pointer">
+    <img src="Thainhi.png" class="w-full aspect-video object-cover" alt="Thai nhi">
+    <div class="p-6 flex flex-col items-center text-center transition-colors duration-500">
+        <h3 class="text-[1.375rem] text-[#2dd4bf] group-hover:text-white mb-2 transition-colors">
+            Ưu đãi 50%
+        </h3>
+        <p class="font-bold text-gray-800 text-[1.125rem] group-hover:text-white mb-3 transition-colors">
+            Gói khám thai tổng quát
+        </p>
+        <p class="w-[296px] h-[48px] font-['Roboto'] font-normal text-[16px] leading-[24px] tracking-[0.5px] text-center text-gray-500 group-hover:text-white/90 mb-6 transition-colors mx-auto line-clamp-2">
+            Lorem ipsum dolor sit amet tarancebe consectetur adipiscing elit turpis.
+        </p>
+        <button class="w-full py-2.5 text-[0.95rem] border border-orange-400 text-orange-500 rounded-full font-bold transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-orange-400 group-hover:to-orange-500 group-hover:text-white group-hover:border-transparent shadow-sm">
+            Đăng ký nhận ưu đãi
+        </button>
+    </div>
+    </div>
+        
+        <div class="group card min-w-[85vw] sm:min-w-[340px] h-fit snap-center flex-shrink-0 bg-white hover:bg-gradient-to-b hover:from-[#4ade80] hover:to-[#0ea5e9] rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden flex flex-col transition-all duration-500 cursor-pointer">
+    <img src="Thainhi.png" class="w-full aspect-video object-cover" alt="Thai nhi">
+    <div class="p-6 flex flex-col items-center text-center transition-colors duration-500">
+        <h3 class="text-[1.375rem] text-[#2dd4bf] group-hover:text-white mb-2 transition-colors">
+            Ưu đãi 50%
+        </h3>
+        <p class="font-bold text-gray-800 text-[1.125rem] group-hover:text-white mb-3 transition-colors">
+            Gói khám thai tổng quát
+        </p>
+        <p class="w-[296px] h-[48px] font-['Roboto'] font-normal text-[16px] leading-[24px] tracking-[0.5px] text-center text-gray-500 group-hover:text-white/90 mb-6 transition-colors mx-auto line-clamp-2">
+            Lorem ipsum dolor sit amet tarancebe consectetur adipiscing elit turpis.
+        </p>
+        <button class="w-full py-2.5 text-[0.95rem] border border-orange-400 text-orange-500 rounded-full font-bold transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-orange-400 group-hover:to-orange-500 group-hover:text-white group-hover:border-transparent shadow-sm">
+            Đăng ký nhận ưu đãi
+        </button>
+    </div>
+    </div>
+
+     <div class="group card min-w-[85vw] sm:min-w-[340px] h-fit snap-center flex-shrink-0 bg-white hover:bg-gradient-to-b hover:from-[#4ade80] hover:to-[#0ea5e9] rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden flex flex-col transition-all duration-500 cursor-pointer">
+    <img src="Thainhi.png" class="w-full aspect-video object-cover" alt="Thai nhi">
+    <div class="p-6 flex flex-col items-center text-center transition-colors duration-500">
+        <h3 class="text-[1.375rem] text-[#2dd4bf] group-hover:text-white mb-2 transition-colors">
+            Ưu đãi 50%
+        </h3>
+        <p class="font-bold text-gray-800 text-[1.125rem] group-hover:text-white mb-3 transition-colors">
+            Gói khám thai tổng quát
+        </p>
+        <p class="w-[296px] h-[48px] font-['Roboto'] font-normal text-[16px] leading-[24px] tracking-[0.5px] text-center text-gray-500 group-hover:text-white/90 mb-6 transition-colors mx-auto line-clamp-2">
+            Lorem ipsum dolor sit amet tarancebe consectetur adipiscing elit turpis.
+        </p>
+        <button class="w-full py-2.5 text-[0.95rem] border border-orange-400 text-orange-500 rounded-full font-bold transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-orange-400 group-hover:to-orange-500 group-hover:text-white group-hover:border-transparent shadow-sm">
+            Đăng ký nhận ưu đãi
+        </button>
+    </div>
+    </div>
+
+    </div>
+</div>  
+   <!-- Slide 4 -->
+<div class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <img src="DVThaisan.png" class="w-full rounded-3xl shadow-2xl" alt="Dịch vụ">
+            </div>
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="text-4xl font-roboto text-gray-800">Dịch vụ thai sản trọn gói</h1>
+                <p class="text-gray-600 leading-relaxed text-lg font-roboto ">
+                    Mang thai và sinh nở là một hành trình vô cùng kỳ diệu nhưng cũng lắm mệt mỏi , áp lực , thậm chí là nguy hiểm . Thấu hiểu nỗi niềm đó , dịch vụ thai sản trọn gói Phương Đông nhằm mang tới trải nghiệm nhẹ nhàng , an tâm cho người mẹ trong suốt thai kỳ , ngày vượt cạn đến sau sinh và sự chăm sóc toàn diện với em bé ngay từ giây phút đầu tiên chào đời
+                </p>
+               <div class="flex flex-col gap-6 text-gray-700 font-semibold">
+  
+  <div class="flex flex-col gap-3">
+    <div class="flex items-start gap-4">
+      <span class="w-4 h-4 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+      <p>Đội ngũ bác sĩ sản khoa giàu kinh nghiệm</p>
+    </div>
+    <div class="flex items-start gap-4 ml-8">
+      <span class="w-4 h-4 rounded-full bg-cyan-200 mt-1 shrink-0"></span>
+      <p class="font-normal text-gray-600">Chăm sóc mẹ và bé toàn diện trước trong và sau sinh</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <div class="flex items-start gap-4">
+      <span class="w-4 h-4 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+      <p>Không gian đẳng cấp với trang thiết bị y tế hiện đại</p>
+    </div>
+    <div class="flex items-start gap-4 ml-8">
+      <span class="w-4 h-4 rounded-full bg-cyan-200 mt-1 shrink-0"></span>
+      <p class="font-normal text-gray-600">Đi sinh sung sướng như đi nghỉ dưỡng</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <div class="flex items-start gap-4">
+      <span class="w-4 h-4 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+      <p>Con yêu chào đời với những điều kiện tốt nhất</p>
+    </div>
+    <div class="flex items-start gap-4 ml-8">
+      <span class="w-4 h-4 rounded-full bg-cyan-200 mt-1 shrink-0"></span>
+      <p class="font-normal text-gray-600">Thanh toán đồng thời bảo hiểm Y tế , bảo hiểm bảo lãnh</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <div class="flex items-start gap-4">
+      <span class="w-4 h-4 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+      <p>Bảng giá các gói sinh tại Bệnh viện Phương Đông</p>
+    </div>
+</div>
+                     <div class="flex justify-start w-full">
+              <button class="bg-gradient-to-r from-[#f9a03c] to-[#ed6a28] hover:brightness-110 text-white px-7 py-2.5 rounded-full shadow-[0_4px_15px_rgba(237,106,40,0.4)] transition-all font-bold text-base active:scale-95">
+                     Liên hệ
+             </button>
+                    </div>
+            </div>
+        </div>
+    </div>
+    </div>
+<!-- Slide 5 : bảng table -->
+    <div class="py-10 bg-emerald-50/30 bg-gradient-to-r from-[#59C98D] to-[#23B5E8] ">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden p-8">
+            
+            <div class="flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
+                <div class="flex-shrink-0">
+                    <img src="logo.webp" alt="Phương Đông Logo" class="h-12">
+                </div>
+                <div class="text-center flex-grow pr-0 md:pr-32"> <h2 class="text-3xl font-bold text-gray-800">Bảng giá các dịch vụ khám và chữa bệnh:</h2>
+                    <p class="text-gray-500 italic text-sm mt-1">Ghi chú: Lorem ipsum dolor sit amet, consectetur adipiscing elit lis iaculis ac felis</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse border border-gray-200">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-[#59C98D] to-[#23B5E8] text-white ">
+                            <th rowspan="2" class="border border-white/20 p-3 text-center w-16">STT</th>
+                            <th rowspan="2" class="border border-white/20 p-3 text-center">TÊN DỊCH VỤ</th>
+                            <th colspan="2" class="bg-gradient-to-r from-[#59C98D] to-[#23B5E8] text-white ">GIÁ DỊCH VỤ DÀNH CHO KHÁCH HÀNG CÓ QUỐC TỊCH</th>
+                        </tr>
+                        <tr class="bg-gradient-to-r from-[#59C98D] to-[#23B5E8] text-white">
+                            <th class="border border-white/20 p-2 text-center w-40">Việt Nam</th>
+                            <th class="border border-white/20 p-2 text-center w-40">Nước ngoài</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600">
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">1</td>
+                            <td class="border border-gray-200 p-2.5">Chăm sóc điều dưỡng tại nhà - Bệnh nhân nặng</td>
+                            <td class="border border-gray-200 p-2.5 text-center">200,000/giờ</td>
+                            <td class="border border-gray-200 p-2.5 text-center">400,000/giờ</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">2</td>
+                            <td class="border border-gray-200 p-2.5">Cắt chỉ</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">3</td>
+                            <td class="border border-gray-200 p-2.5">Phương tiện bảo hộ lấy mẫu</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">4</td>
+                            <td class="border border-gray-200 p-2.5">Tắm bé tại nhà</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">5</td>
+                            <td class="border border-gray-200 p-2.5">Dẫn lưu nước tiểu bàng quang</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">6</td>
+                            <td class="border border-gray-200 p-2.5">Chăm sóc điều dưỡng tại nhà - Bệnh nhân nặng</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">7</td>
+                            <td class="border border-gray-200 p-2.5">Chăm sóc điều dưỡng tại nhà - Bệnh nhân nặng</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">8</td>
+                            <td class="border border-gray-200 p-2.5">Xét nghiệm tại nhà</td>
+                            <td colspan="2" class="border border-gray-200 p-2.5 text-center italic text-gray-500">Theo giá niêm yết tại BVĐK Phương Đông</td>
+                        </tr>
+                          <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">9</td>
+                            <td class="border border-gray-200 p-2.5">Chăm sóc điều dưỡng tại nhà - Bệnh nhân nặng</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                           <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">10</td>
+                            <td class="border border-gray-200 p-2.5">Chăm sóc điều dưỡng tại nhà - Bệnh nhân nặng</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                          <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-200 p-2.5 text-center">11</td>
+                            <td class="border border-gray-200 p-2.5">Chăm sóc điều dưỡng tại nhà - Bệnh nhân nặng</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                            <td class="border border-gray-200 p-2.5 text-center">300,000/lần</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+           <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-16 bg-gradient-to-r from-[#59C98D] to-[#23B5E8] text-white py-3 px-4">
+    
+    <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            <path d="M14.05 2a9 9 0 0 1 8 7.94"></path>
+            <path d="M14.05 6A5 5 0 0 1 18 10"></path>
+        </svg>
+        <span class="font-semibold text-[15px] tracking-wide">Hotline: 1900 1806</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+        </svg>
+        <span class="font-semibold text-[15px] tracking-wide">https://benhvienphuongdong.vn/</span>
+    </div>
+
+</div>
+        </div>
+    </div>
+</div>
+
+   <!-- Slide 6 -->
+<div class="py-20 bg-white">
+  <div class="max-w-[90rem] mx-auto px-6 relative">
+    
+    <div class="relative flex flex-col lg:block">
+      
+      <div class="w-full lg:w-[70%] rounded-r-[3rem] lg:rounded-r-[5rem] overflow-hidden shadow-sm">
+        <img 
+          src="DichVuThaiSan.png" 
+          alt="Thai sản trọn gói" 
+          class="w-full h-[300px] md:h-[500px] object-cover"
+        />
+      </div>
+
+      <div class="
+        w-full lg:w-[45%] 
+        bg-white 
+        p-8 md:p-12 
+        rounded-[2rem] md:rounded-[3rem] 
+        shadow-[0_20px_50px_rgba(0,0,0,0.1)] 
+        mt-[-3rem] lg:mt-0 
+        mx-6 lg:mx-0
+        lg:absolute 
+        lg:top-1/2 
+        lg:right-0 
+        lg:-translate-y-1/2 
+        z-10
+      ">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 leading-tight">
+          Bệnh viện Phương Đông tiên phong trong dịch vụ thai sản trọn gói
+        </h2>
+        
+        <p class="text-gray-500 text-sm md:text-base leading-relaxed mb-8">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse tale tincidunt tortor lobortis pretium nulla quis sem nullam rhoncus. Ornare et dui sit massa. Volutpat porta leo pulvinar adipiscing gestas metus.
+        </p>
+        
+        <button class="bg-gradient-to-r from-[#f9a03c] to-[#ed6a28] hover:brightness-110 text-white px-8 py-3 rounded-full shadow-[0_4px_15px_rgba(237,106,40,0.4)] transition-all font-bold text-sm active:scale-95">
+          Đăng ký tư vấn
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Slide 7 -->
+    <div class="w-full py-[5rem] bg-white">
+    <div class="max-w-[90rem] mx-auto px-[1.5rem]">
+        
+        <div class="flex items-center justify-between mb-[2.5rem]">
+            <h2 class="text-[1.5rem] md:text-[2.2rem] font-bold text-gray-800">
+                Hình ảnh về cơ sở vật chất, trang thiết bị
+            </h2>
+            
+            <div class="flex gap-[0.75rem]">
+                <button id="equipPrev" class="w-[2.5rem] h-[2.5rem] rounded-full bg-orange-400 text-white flex items-center justify-center shadow-md active:scale-95 transition-all">
+                    <span class="text-[1.2rem]">❮</span>
+                </button>
+                <button id="equipNext" class="w-[2.5rem] h-[2.5rem] rounded-full bg-orange-400 text-white flex items-center justify-center shadow-md active:scale-95 transition-all">
+                    <span class="text-[1.2rem]">❯</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="equipSlider" class="flex gap-[1.5rem] overflow-x-hidden scroll-smooth pb-[1rem]">
+            
+            <div class="equip-card min-w-[85%] md:min-w-[18rem] aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-sm">
+                <img src="Rectangle 6455.png" alt="Trang thiết bị" class="w-full h-full object-cover">
+            </div>
+
+            <div class="equip-card min-w-[85%] md:min-w-[18rem] aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-sm">
+                <img src="Rectangle 6456 (1).png" alt="Trang thiết bị" class="w-full h-full object-cover">
+            </div>
+
+            <div class="equip-card min-w-[85%] md:min-w-[18rem] aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-sm">
+                <img src="Rectangle 6456.png" alt="Trang thiết bị" class="w-full h-full object-cover">
+            </div>
+
+            <div class="equip-card min-w-[85%] md:min-w-[18rem] aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-sm">
+                <img src="Rectangle 6459 (1).png" alt="Trang thiết bị" class="w-full h-full object-cover">
+            </div>
+
+            <div class="equip-card min-w-[85%] md:min-w-[18rem] aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-sm">
+                <img src="Rectangle 6460.png" alt="Trang thiết bị" class="w-full h-full object-cover">
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Slide 8 -->
+    <div class="w-full py-[5rem] bg-white">
+    <div class="max-w-[90rem] mx-auto px-[1.5rem]">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-[4rem] gap-4">
+            <h2 class="text-[1.8rem] md:text-[2.2rem] font-bold text-gray-800">
+                Đội ngũ bác sĩ bệnh viện đa khoa Phương Đông
+            </h2>
+            <button class="bg-gradient-to-r from-orange-400 to-orange-500 text-white px-6 py-2 rounded-full shadow-md flex items-center gap-2 font-bold text-sm hover:brightness-110 active:scale-95 transition-all">
+                <span>🔍</span> Tìm bác sĩ
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-[4rem] gap-y-[5rem]">
+            
+            <div class="flex flex-col md:flex-row items-center gap-[2rem]">
+                <div class="relative w-[18rem] h-[18rem] flex-shrink-0">
+                    <div class="absolute bottom-0 left-0 w-[16rem] h-[16rem] rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 z-0 opacity-80"></div>
+                    <img src="BSNTT.png" alt="BS Nguyễn Trung Chính" class="relative z-10 w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col text-center md:text-left">
+                    <h3 class="text-[1.25rem] font-bold text-gray-800 uppercase mb-1">BS: NGUYỄN TRUNG CHÍNH</h3>
+                    <p class="text-[0.85rem] text-gray-400 mb-3">PGS.TS. Bác sĩ Ung bướu - Giám đốc Bệnh viện Đa khoa Phương Đông</p>
+                    <p class="text-[0.9rem] text-gray-700 font-medium">Kinh nghiệm: <span class="font-bold">20 năm</span></p>
+                    <div class="flex justify-center md:justify-start mt-2">
+                        <span class="text-yellow-400 text-lg">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-[2rem]">
+                    <div class="flex flex-col text-center md:text-right">
+                    <h3 class="text-[1.25rem] font-bold text-gray-800 uppercase mb-1">BS: NGUYỄN HUY BẠO</h3>
+                    <p class="text-[0.85rem] text-gray-400 mb-3">PGS.TS. Bác sĩ Ung bướu - Phó giám đốc Bệnh viện Đa khoa Phương Đông</p>
+                    <p class="text-[0.9rem] text-gray-700 font-medium">Kinh nghiệm: <span class="font-bold">20 năm</span></p>
+                    <div class="flex justify-center md:justify-end mt-2">
+                        <span class="text-yellow-400 text-lg">★★★★★</span>
+                    </div>
+                </div>
+                <div class="relative w-[18rem] h-[18rem] flex-shrink-0">
+                    <div class="absolute bottom-0 right-0 w-[16rem] h-[16rem] rounded-full bg-gradient-to-bl from-emerald-400 to-cyan-500 z-0 opacity-80"></div>
+                    <img src="BSNHB.png" alt="BS Nguyễn Huy Bạo" class="relative z-10 w-full h-full object-contain">
+                </div>
+                
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-[2rem]">
+                     <div class="flex flex-col text-center md:text-left">
+                    <h3 class="text-[1.25rem] font-bold text-gray-800 uppercase mb-1">BS: TRẦN KINH TRANG</h3>
+                    <p class="text-[0.85rem] text-gray-400 mb-3">PGS.TS. Bác sĩ Ung bướu - Phó giám đốc Bệnh viện Đa khoa Phương Đông</p>
+                    <p class="text-[0.9rem] text-gray-700 font-medium">Kinh nghiệm: <span class="font-bold">20 năm</span></p>
+                    <div class="flex justify-center md:justify-start mt-2">
+                        <span class="text-yellow-400 text-lg"> ★★★★★</span>
+                    </div>
+                </div>
+                <div class="relative w-[18rem] h-[18rem] flex-shrink-0">
+                    <div class="absolute bottom-0 left-0 w-[16rem] h-[16rem] rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 z-0 opacity-80"></div>
+                    <img src="BSTKT.png" alt="BS Trần Kinh Trang" class="relative z-10 w-full h-full object-contain">
+                </div>
+               
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-[2rem]">
+                    <div class="relative w-[18rem] h-[18rem] flex-shrink-0">
+                    <div class="absolute bottom-0 right-0 w-[16rem] h-[16rem] rounded-full bg-gradient-to-bl from-emerald-400 to-cyan-500 z-0 opacity-80"></div>
+                    <img src="DSNTKY.png" alt="DS Nguyễn Thị Kim Yến" class="relative z-10 w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col text-center md:text-right">
+                    <h3 class="text-[1.25rem] font-bold text-gray-800 uppercase mb-1">DS: NGUYỄN THỊ KIM YẾN</h3>
+                    <p class="text-[0.85rem] text-gray-400 mb-3">PGS.TS. Bác sĩ Ung bướu - Phó giám đốc Bệnh viện Đa khoa Phương Đông</p>
+                    <p class="text-[0.9rem] text-gray-700 font-medium">Kinh nghiệm: <span class="font-bold">20 năm</span></p>
+                    <div class="flex justify-center md:justify-end mt-2">
+                        <span class="text-yellow-400 text-lg">★★★★★</span>
+                    </div>
+                </div>
+                
+                
+                
+            </div>
+
+        </div>
+    </div>
+</div>
+    <!-- SLide 9     -->
+        <div class="w-full py-[5rem] bg-white">
+    <div class="max-w-[90rem] mx-auto px-[1.5rem] space-y-[4rem] md:space-y-[6rem]">
+        
+        <div class="flex flex-col md:flex-row items-center gap-[2.5rem] md:gap-[5rem]">
+            <div class="w-full md:w-1/2 rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-md">
+                <img src="ChuyenDaSinhNon.png" alt="Chăm sóc trẻ sinh non" class="w-full h-[20rem] md:h-[30rem] object-cover">
+            </div>
+            <div class="w-full md:w-1/2">
+                <h2 class="text-[1.8rem] md:text-[2.2rem] font-bold text-gray-800 mb-[1.5rem]">
+                    Chuyển dạ và sinh non có nguy hiểm?
+                </h2>
+                <div class="space-y-[1.5rem]">
+                    <div>
+                        <h4 class="font-bold text-gray-700 text-[1rem]">Tính nguy hiểm của bệnh</h4>
+                        <p class="text-gray-500 text-[0.9rem] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis estellus etiam nisl pretium</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-700 text-[1rem]">Các cấp độ</h4>
+                        <p class="text-gray-500 text-[0.9rem] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis est. Id tortor odio posuere a cursus netus massa. Tellus etiam nisl pretium feugiat nulla. Pulvinar nisl et suspendisse velit ornare sed dolor, convallis dolor. Et, dignissim amet sed orci at amet id nulla mauris.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-700 text-[1rem]">Giải pháp</h4>
+                        <p class="text-gray-500 text-[0.9rem] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis est. Id tortor odio posuere a cursus netus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col-reverse md:flex-row items-center gap-[2.5rem] md:gap-[5rem]">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-[1.8rem] md:text-[2.2rem] font-bold text-gray-800 mb-[1.5rem]">
+                    Dấu hiệu nhận biết chuyển dạ và sinh non:
+                </h2>
+                <div class="space-y-[1rem] text-gray-500 text-[0.9rem] leading-relaxed">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis estellus etiam nisl pretium</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis est. Id tortor odio posuere a cursus netus massa. Tellus etiam nisl pretium feugiat nulla. Pulvinar nisl et suspendisse velit ornare sed dolor, convallis dolor. Et, dignissim amet sed orci at amet id nulla mauris.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Amet, odio in turpis nunc mollis diam viverra dictum. Tortor sed sapien ut tellus. Nunc etiam consectetur consectetur amet taranlete pellentesque varius vel donec. Malesuada morbi nisl cras turpis pretium. Habitant facilisis malesuada suscipit mus</p>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-md">
+                <img src="DauHieu.png" alt="Dấu hiệu sinh non" class="w-full h-[20rem] md:h-[30rem] object-cover">
+            </div>
+        </div>
+
+    </div>
+</div>
+    <!-- Slide 10 -->
+<div class="w-full py-[5rem] bg-white overflow-hidden">
+    <div class="max-w-[90rem] mx-auto px-[1rem] md:px-[2rem]">
+        
+        <div class="flex flex-col lg:flex-row items-center gap-[2.5rem] md:gap-[4rem]">
+            
+            <a href="https://www.youtube.com/" target="_blank" class="group relative w-full lg:w-1/2 block overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl transition-all duration-300 hover:shadow-orange-950/20">
+                <div class="relative w-full aspect-video">
+                    <img src="BacSI.png" alt="Video giới thiệu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    
+                    <div class="absolute inset-0 bg-black/15 group-hover:bg-black/25 transition-all"></div>
+                    
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[5rem] md:w-[7rem] transition-transform group-hover:scale-110 drop-shadow-2xl">
+                        <svg viewBox="0 0 68 48" class="w-full h-full fill-red-600">
+                            <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,0.13,34,0.13,34,0.13s-21.79,0-27.1,1.42C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0.06,24,0.06,24s0,10.95,1.42,16.26c0.78,2.93,2.49,5.41,5.42,6.19C12.21,47.87,34,47.87,34,47.87s21.79,0,27.1-1.42c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,67.94,24,67.94,24S67.94,13.05,66.52,7.74z"></path>
+                            <path d="M27.14,34.07l17.61-10.07L27.14,13.93V34.07z" fill="#fff"></path>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <div class="w-full lg:w-1/2 text-left">
+                <h2 class="text-[1.8rem] md:text-[2.2rem] font-bold text-gray-800 leading-tight mb-[1.5rem]">
+                    Giải pháp an toàn hãy lựa chọn dịch vụ thai sản trọn gói tại bệnh viện Phương Đông
+                </h2>
+                
+                <p class="text-gray-500 text-[0.9rem] md:text-[1rem] leading-relaxed mb-[2.5rem]">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris ut risus luctus donec Lorem malesuada scelerisque euismod ullamcorper ac lacus aliquet quisque. Pulvinar aenean fusce pulvinar elementum odio dolor lorem aenean quis. Ridiculus mattis.
+                </p>
+                
+                <button class="flex items-center gap-2.5 bg-gradient-to-b from-[#FFA751] to-[#EA7015] hover:from-[#F17321] hover:to-[#D96010] text-white px-8 py-3 rounded-full shadow-[0_8px_25px_rgba(234,112,21,0.4)] transition-all active:scale-95">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            <path d="M14.05 2a9 9 0 0 1 8 7.94"></path>
+            <path d="M14.05 6A5 5 0 0 1 18 10"></path>
+        </svg>
+
+        <span class="font-bold text-[16px] tracking-wide">Liên hệ ngay</span>
+        
+    </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11 -->
+
+<div class="w-full py-[5rem] bg-white overflow-hidden">
+    <div class="max-w-[90rem] mx-auto px-[1rem] md:px-[2rem] flex flex-col lg:flex-row items-center gap-[4rem]">
+        
+        <div class="w-full lg:w-1/2 space-y-[2rem]">
+            <h2 class="text-[1.8rem] md:text-[2.2rem] font-bold text-gray-800 leading-tight">
+                Tại sao bạn nên chọn gói dịch vụ thai sản tại bệnh viện Phương Đông
+            </h2>
+
+            <div class="space-y-[1.5rem]">
+                <div>
+                    <h4 class="font-bold text-gray-800 text-[1.1rem]">Khám định kỳ với Bác sĩ sản khoa.</h4>
+                    <p class="text-gray-500 text-[0.9rem]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat risus</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-[1.1rem]">Chăm sóc thai kỳ cùng bác sĩ Sản khoa hàng đầu</h4>
+                    <p class="text-gray-500 text-[0.9rem]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat risus</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-[1.1rem]">Ekip đón bé chuyên môn cao, có khả năng xử lý nhiều ca khó</h4>
+                    <p class="text-gray-500 text-[0.9rem]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat risus</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-[1.1rem]">Chăm lo cho mẹ và bé chu đáo - Cả nhà nhàn tênh</h4>
+                    <p class="text-gray-500 text-[0.9rem]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat risus</p>
+                </div>
+            </div>
+
+           <div class="flex justify-start">
+    <button class="flex items-center gap-2.5 bg-gradient-to-b from-[#FFA751] to-[#EA7015] hover:from-[#F17321] hover:to-[#D96010] text-white px-8 py-3 rounded-full shadow-[0_8px_25px_rgba(234,112,21,0.4)] transition-all active:scale-95">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            <path d="M14.05 2a9 9 0 0 1 8 7.94"></path>
+            <path d="M14.05 6A5 5 0 0 1 18 10"></path>
+        </svg>
+
+        <span class="font-bold text-[16px] tracking-wide">Liên hệ ngay</span>
+        
+    </button>
+</div>
+        </div>
+
+       <div class="w-full lg:w-1/2 flex justify-center items-center h-[35rem] md:h-[45rem] relative overflow-hidden">
+    
+    <div class="absolute w-[18rem] md:w-[22rem] aspect-square border border-dashed border-gray-300/70 rounded-full"></div>
+    <div class="absolute w-[26rem] md:w-[32rem] aspect-square border border-dashed border-gray-300/70 rounded-full"></div>
+    <div class="absolute w-[34rem] md:w-[42rem] aspect-square border border-dashed border-gray-300/70 rounded-full"></div>
+
+    <div class="relative z-10 w-[11rem] md:w-[13rem] aspect-square rounded-full bg-gradient-to-br from-[#1ECA98] to-[#04B4E3] flex items-center justify-center shadow-[0_10px_30px_rgba(4,180,227,0.3)]">
+        <img src="Group.png" alt="Baby icon" class="w-[55%] h-[55%] object-contain brightness-0 invert">
+    </div>
+
+    <div class="absolute top-[8%] md:top-[12%] left-[10%] md:left-[15%] z-20 w-[7.5rem] md:w-[9rem] aspect-square rounded-full bg-gradient-to-br from-[#bceddc] to-[#6de0ff] p-[0.5rem] md:p-[0.6rem] shadow-[0_15px_35px_rgba(109,224,255,0.4)] transition-transform hover:scale-105">
+        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+            <img src="Vector.png" alt="Hospital Bed" class="w-[50%] h-[50%] object-contain">
+        </div>
+    </div>
+
+    <div class="absolute top-1/2 -translate-y-1/2 right-[5%] md:right-[8%] z-20 w-[7.5rem] md:w-[9rem] aspect-square rounded-full bg-gradient-to-br from-[#bceddc] to-[#6de0ff] p-[0.5rem] md:p-[0.6rem] shadow-[0_15px_35px_rgba(109,224,255,0.4)] transition-transform hover:scale-105">
+        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+            <img src="Vector (2).png" alt="Baby Swaddle" class="w-[50%] h-[50%] object-contain">
+        </div>
+    </div>
+
+    <div class="absolute bottom-[5%] md:bottom-[8%] left-[25%] md:left-[30%] z-20 w-[7.5rem] md:w-[9rem] aspect-square rounded-full bg-gradient-to-br from-[#bceddc] to-[#6de0ff] p-[0.5rem] md:p-[0.6rem] shadow-[0_15px_35px_rgba(109,224,255,0.4)] transition-transform hover:scale-105">
+        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+            <img src="Vector4.png" alt="Family" class="w-[50%] h-[50%] object-contain">
+        </div>
+    </div>
+
+</div>
+    </div>
+</div>
+
+<!-- Slide 12 -->
+    <div class="w-full py-[5rem] bg-white">
+    <div class="max-w-[80rem] mx-auto px-[1.5rem]">
+        
+        <div class="text-center max-w-[50rem] mx-auto mb-[5rem]">
+            <h2 class="text-[1.8rem] md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-[1rem]">
+                Hậu quả chuyển dạ và sinh non nếu không điều trị kịp thời
+            </h2>
+            <p class="text-gray-500 text-[0.9rem] leading-relaxed italic">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Amet, odio in turpis nunc mollis diam viverra dictum. Tortor sed sapien ut tellus. Nunc etiam consectetur consectetuer amet Habitant facilisis malesuada suscipit mus
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-y-[4rem] gap-x-[2rem]">
+            
+            <div class="md:col-span-5 md:col-start-1 flex flex-col items-start gap-[1rem]">
+                <div class="w-[6rem] h-[6rem] mb-2">
+                    <img src="GaySayThaipng.png" alt="Gây sảy thai" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h3 class="relative inline-block text-[1.25rem] font-bold text-gray-800 mb-2 z-10">
+                        <span class="absolute -left-3 -top-1.5 w-7 h-7 rounded-full bg-teal-100/80 -z-10"></span>
+                        Gây sảy thai
+                    </h3>
+                    <p class="text-gray-500 text-[0.875rem] leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis 
+                    </p>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 md:col-start-7 flex flex-col items-start gap-[1rem]">
+                <div class="w-[6rem] h-[6rem] mb-2">
+                    <img src="NguyHiemChoMeCon.png" alt="Nguy hiểm" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h3 class="relative inline-block text-[1.25rem] font-bold text-gray-800 mb-2 z-10">
+                        <span class="absolute -left-3 -top-1.5 w-7 h-7 rounded-full bg-teal-100/80 -z-10"></span>
+                        Nguy hiểm cho cả hai mẹ con
+                    </h3>
+                    <p class="text-gray-500 text-[0.875rem] leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis 
+                    </p>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 md:col-start-3 flex flex-col items-start gap-[1rem]">
+                <div class="w-[6rem] h-[6rem] mb-2">
+                    <img src="SinhSanKhoKhan.png" alt="Sinh sản khó khăn" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h3 class="relative inline-block text-[1.25rem] font-bold text-gray-800 mb-2 z-10">
+                        <span class="absolute -left-3 -top-1.5 w-7 h-7 rounded-full bg-teal-100/80 -z-10"></span>
+                        Sinh sản gặp khó khăn
+                    </h3>
+                    <p class="text-gray-500 text-[0.875rem] leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 md:col-start-8 flex flex-col items-start gap-[1rem]">
+                <div class="w-[6rem] h-[6rem] mb-2">
+                    <img src="MatKhaNangSinhSanpng.png" alt="Mất khả năng sinh sản" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h3 class="relative inline-block text-[1.25rem] font-bold text-gray-800 mb-2 z-10">
+                        <span class="absolute -left-3 -top-1.5 w-7 h-7 rounded-full bg-teal-100/80 -z-10"></span>
+                        Gây mất khả năng sinh sản
+                    </h3>
+                    <p class="text-gray-500 text-[0.875rem] leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sapien, nec morbi mauris, turpis fringilla condimentum urna sagittis.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Slide cuối -->
+
+<div class="relative mt-[5rem] overflow-hidden">
+    
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] md:w-[120%] h-full bg-gradient-to-r from-[#0ba360] to-[#0ea5e9] rounded-t-[50%] z-0"></div>
+
+    <div class="relative z-10 max-w-[90rem] mx-auto px-[1.5rem] pt-[6rem] md:pt-[8rem] pb-[1rem]">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[3rem] text-white">
+            
+            <div class="flex flex-col gap-[1.5rem]">
+                <img src="LogoFooter (1).png" alt="Logo Phương Đông" class="h-[3.5rem] object-contain object-left">
+                <h3 class="font-bold text-[1.1rem] uppercase tracking-wide">Bệnh viện đa khoa Phương Đông</h3>
+                <p class="text-white/80 text-[0.875rem] leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna sit morbi nisl contale consectetur pellentesque ullamcorper con viverra id cursus hendreritenim ultricies
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-[1.5rem]">
+                <h3 class="font-bold text-[1.25rem]">Thông tin liên hệ</h3>
+                <ul class="text-[0.875rem] text-white/90 space-y-[0.85rem]">
+                    <li><span class="opacity-70">Địa chỉ:</span> Số 9, Phố Viên, Cổ Nhuế 2, Bắc Từ Liêm, Hà Nội</li>
+                    <li><span class="opacity-70">Email:</span> bvphuongdong@phuongdonghospital.vn</li>
+                    <li><span class="opacity-70">Email:</span> info.benhvienphuongdong@gmail.com</li>
+                    <li><span class="opacity-70">Tổng đài tư vấn:</span> <span class="font-bold text-[1rem]">19001806</span></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col gap-[1.5rem]">
+                <h3 class="font-bold text-[1.25rem]">Giờ làm việc</h3>
+                <ul class="text-[0.875rem] text-white/90 space-y-[0.85rem]">
+                    <li>Từ 7:00 - 19:00 từ Thứ 2 đến CN</li>
+                    <li>Cấp cứu 24/7: <span class="font-bold">0833 015 115</span></li>
+                    <li>Hotline Tiêm chủng: <span class="font-bold">0911 615 115</span></li>
+                    <li>Hotline Hỗ trợ khách hàng: <span class="font-bold">1900 1806</span></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col gap-[1.5rem]">
+                <h3 class="font-bold text-[1.25rem]">Theo dõi chúng tôi</h3>
+                
+                <div class="flex gap-[1rem]">
+                    <a href="#" class="w-[2.5rem] h-[2.5rem] rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#0ea5e9] transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                    </a>
+                    <a href="#" class="w-[2.5rem] h-[2.5rem] rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+                    </a>
+                    <a href="#" class="w-[2.5rem] h-[2.5rem] rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                    </a>
+                </div>
+
+                <div class="mt-[0.5rem]">
+                    <img src="LogoThongBaoFooter.png" alt="Đã thông báo Bộ Công Thương" class="h-[2.5rem] object-contain object-left">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-[4rem]">
+            <hr class="border-white/20 mb-[1.5rem]">
+            <p class="text-center text-[0.875rem] text-white/80">
+                © Copyright 2022 Bệnh Viện Đa khoa Phương Đông. All rights reserved
+            </p>
+        </div>
+
+    </div>
+</div>
+
+    
+
+
+</body>
+<script>
+    // Hàm xử lí 1
+    const slider = document.getElementById('slider');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // Hàm tính toán khoảng cách trượt (Chiều rộng card + khoảng cách gap)
+    function getScrollStep() {
+        const card = document.querySelector('.card');
+        const gap = 32; // Tương đương gap-[2rem] của Tailwind
+        return card.offsetWidth + gap;
+    }
+
+    // Khi bấm nút Next
+    nextBtn.addEventListener('click', () => {
+        slider.scrollLeft += getScrollStep();
+    });
+
+    // Khi bấm nút Prev
+    prevBtn.addEventListener('click', () => {
+        slider.scrollLeft -= getScrollStep();
+    });
+
+    // Tùy chỉnh thêm: Làm mờ nút khi hết danh sách
+    slider.addEventListener('scroll', () => {
+        const maxScroll = slider.scrollWidth - slider.clientWidth;
+        prevBtn.style.opacity = slider.scrollLeft <= 0 ? "0.3" : "1";
+        nextBtn.style.opacity = slider.scrollLeft >= maxScroll - 10 ? "0.3" : "1";
+    });
+
+    // Hàm xử lí 2
+    const equipSlider = document.getElementById('equipSlider');
+    const equipPrev = document.getElementById('equipPrev');
+    const equipNext = document.getElementById('equipNext');
+
+    function getEquipScrollStep() {
+        const firstCard = document.querySelector('.equip-card');
+        const gap = 24; // Tương đương gap-[1.5rem]
+        return firstCard.offsetWidth + gap;
+    }
+
+    equipNext.addEventListener('click', () => {
+        equipSlider.scrollLeft += getEquipScrollStep();
+    });
+
+    equipPrev.addEventListener('click', () => {
+        equipSlider.scrollLeft -= getEquipScrollStep();
+    });
+
+    // Tự động kiểm tra để làm mờ nút khi hết ảnh
+    equipSlider.addEventListener('scroll', () => {
+        const maxScroll = equipSlider.scrollWidth - equipSlider.clientWidth;
+        equipPrev.style.opacity = equipSlider.scrollLeft <= 5 ? "0.3" : "1";
+        equipNext.style.opacity = equipSlider.scrollLeft >= maxScroll - 5 ? "0.3" : "1";
+    });
+
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+        // Thêm/Xóa class 'hidden' để ẩn/hiện menu
+        menu.classList.toggle('hidden');
+        menu.classList.toggle('flex');
+    });
+</script>
+</html>
